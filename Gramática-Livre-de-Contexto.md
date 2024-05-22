@@ -22,14 +22,6 @@ eevee ( condicao ) { expressao }
 
 ```
 
-- ELIF
-
-```
-
-leafeon ( condicao ) { expressao }
-
-```
-
 - ELSE
 
 ```
@@ -54,7 +46,7 @@ poliwhirl ( condicao ) { expressao }
 
 ```
 
-- INPUT (ACHO MELHOR TIRAR)
+- INPUT
 
 ```
 
