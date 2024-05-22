@@ -1,5 +1,3 @@
-# Gramática Livre de Contexto
-
 condicao -> id operador id | id operador num
 
 expressao -> id "=" id | id "=" num
