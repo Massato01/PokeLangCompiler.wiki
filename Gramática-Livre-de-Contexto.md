@@ -1,37 +1,71 @@
-**Expression** ⇐ ExpressionVariable | ConditionExpr | PoliwhirlDeclaration | PokedexDeclaration ;
+# Gramática Livre de Contexto
 
-**ExpressionVariable** ⇐ (VariableDeclaration | VariableInitialization) , spoink ;
+condicao -> id operador id | id operador num
 
-**ConditionExpr** ⇐ EeveeDeclaration | EeveeDeclaration , LeafeonDeclaration;
+expressao -> id "=" id | id "=" num
 
-**PoliwhirlDeclaration** ⇐ Poliwhirl , LPAREN , MultipleConditionParam , RPAREN , LBRACK , Expression , RBRACK ;
+operador -> "=" | "!=" | ">" | "<"
 
-**PokedexDeclaration** ⇐ Pokedex , LPAREN , Values , RPAREN , spoink ;
+numero -> [0-9]
 
-**VariableDeclaration** ⇐ VariableType , IDENTIFIER ;
+argumento -> id | numero
 
-**VariableType** ⇐ Rasengan | Raikiri | Zetsu | Kuchiyose ;
+tipo ->
 
-**VariableInitialization** ⇐ [VariableType] , IDENTIFIER , Haku , Values;
+---
 
-**EeveeDeclaration** ⇐ Eevee , LPAREN , MultipleConditionParam , RPAREN , LBRACK , Expression , RBRACK;
+- IF
 
-**LeafeonDeclaration** ⇐ Leafeon, LBRACK , Expression , RBRACK;
+```
 
-**MultipleConditionParam** ⇐ {[ConditionParam , Operator]} , ConditionParam ;
+eevee ( condicao ) { expressao }
 
-**ConditionParam** ⇐ (Values , Comparators , Value) ;
+```
 
-**Comparators** ⇐ Kirigakure ;
+- ELIF
 
-**Operator** ⇐ Kumogakure , Amegakure ;
+```
 
-**Values** ⇐ Num | Unown | Disguise | IDENTIFIER | NumOperation | StrOperation ;
+leafeon ( condicao ) { expressao }
 
-**Num** ⇐ porygon | porygon2 ;
+```
 
-**NumOperation** ⇐ (Num | IDENTIFIER) , Operation , (Num | IDENTIFIER) , [{Operation , (Num | IDENTIFIER)}] ;
+- ELSE
 
-**Operation** ⇐ Plusle | Minun | Dialga ;
+```
 
-**StrOperation** ⇐ Unown , Plusle , Unown , [{Plusle , Unown}] ;
+espeon { expressao }
+
+```
+
+- FOR
+
+```
+
+forretress ( expressao ";" condicao ) { expressao }
+
+```
+
+- WHILE
+
+```
+
+poliwhirl ( condicao ) { expressao }
+
+```
+
+- INPUT (ACHO MELHOR TIRAR)
+
+```
+
+pokeball ( tipo )
+
+```
+
+- PRINT
+
+```
+
+pokedex ( argumento ) ";"
+
+```
