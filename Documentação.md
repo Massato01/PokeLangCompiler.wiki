@@ -45,7 +45,7 @@
 * casting  -> evolving
 
 ***
-
+```
 porygon num_qnt;
 squirtle num;
 squirtle media = 0.0;
@@ -62,3 +62,4 @@ forretress(porygon aux = 0 ; aux < num_qnt ; aux++)
 }
 
 media = media / num_qnt;
+```
